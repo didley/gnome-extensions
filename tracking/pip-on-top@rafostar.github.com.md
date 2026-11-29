@@ -1,0 +1,12 @@
+# pip-on-top (pip-on-top@rafostar.github.com)
+- EGO: https://extensions.gnome.org/extension/4691/pip-on-top/ (pk 4691) — EGO latest v13, shells 45–50 (not 51)
+- Upstream: https://github.com/Rafostar/gnome-shell-extension-pip-on-top — active
+- Pinned base: 9046fa1 (master, merges PR #58 "GNOME 51 compatibility")
+- Status: `forked` (vendored only to get 51 until EGO publishes a 51 build; no code patches)
+- Target shells: 50, 51
+- Root cause of the breakage: the installed EGO v13 `metadata.json` lacks `"51"`; the shell is 51.1, so it refuses to load it ("OUT OF DATE"). No JS errors in the log. `extension.js`/`prefs.js` are identical between EGO v13 and upstream 9046fa1; the only diff is the added `"51"` in metadata (PR #58).
+- Applied fixes: none beyond upstream's metadata (upstream PR #58). **Untested on 51**: the metadata claim rests on upstream's PR; the new build was installed but needs a re-login to load (Wayland cannot hot-reload a previously cached extension).
+- Open upstream issues of note: #56 prepare for GNOME 51, #60 new window doesn't go on top while PiP active.
+- Alternatives (EGO, shell 51): Auto PiP Manager (nextpinp@leonid.nasedkin), In Picture (in-picture@filiprund.cz) — not vetted; neither supports the same behaviour necessarily.
+- Drop fork when: EGO publishes a pip-on-top version listing 51.
+- Last checked: 2026-11-30
