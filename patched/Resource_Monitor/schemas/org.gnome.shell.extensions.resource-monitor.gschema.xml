@@ -1,0 +1,618 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="Resource_Monitor@Ory0n">
+    <schema id="org.gnome.shell.extensions.resource-monitor" path="/org/gnome/shell/extensions/resource-monitor/">
+        <key name="refreshtime" type="i">
+            <default>2</default>
+            <range min="1" max="60"/>
+            <summary>Refresh interval in seconds</summary>
+            <description>Controls how often the extension refreshes resource readings in the top bar.</description>
+        </key>
+        <key name="extensionposition" type="s">
+            <default>"right"</default>
+            <summary>Panel position</summary>
+            <description>Chooses whether the indicator is added to the left, center, or right area of the GNOME Shell panel.</description>
+        </key>
+        <key name="displaymode" type="s">
+            <default>"primary"</default>
+            <summary>Display mode</summary>
+            <description>Chooses whether the indicator is shown only on the primary panel or on all Dash to Panel panels when Dash to Panel is available.</description>
+        </key>
+        <key name="datascalebase" type="s">
+            <default>"decimal"</default>
+            <summary>Data unit base</summary>
+            <description>Chooses whether data unit scaling uses SI powers of 1000 or IEC powers of 1024.</description>
+        </key>
+        <key name="leftclickstatus" type="s">
+            <default>"gnome-system-monitor"</default>
+            <summary>Left-click action</summary>
+            <description>Desktop file or command executed when the indicator is left-clicked.</description>
+        </key>
+        <key name="customleftclickstatus" type="s">
+            <default>"custom-program"</default>
+            <summary>Custom left-click command</summary>
+            <description>Stores the custom command shown in preferences for the left-click action.</description>
+        </key>
+        <key name="rightclickstatus" type="b">
+            <default>true</default>
+            <summary>Open preferences on right-click</summary>
+            <description>When enabled, right-clicking the indicator opens the extension preferences window.</description>
+        </key>
+        <key name="iconsstatus" type="b">
+            <default>true</default>
+            <summary>Show icons</summary>
+            <description>Displays symbolic icons next to monitored resources in the panel.</description>
+        </key>
+        <key name="iconsposition" type="s">
+            <default>"left"</default>
+            <summary>Icon position</summary>
+            <description>Controls whether icons are shown to the left or right of their associated values.</description>
+        </key>
+        <key name="secondaryseparatorstyle" type="s">
+            <default>"dot"</default>
+            <summary>Secondary metrics separator style</summary>
+            <description>Chooses how secondary metrics are separated in the panel: dot, slash, or brackets.</description>
+        </key>
+        <key name="itemsposition" type="as">
+            <default>["cpu", "ram", "swap", "stats", "space", "eth", "wlan", "gpu"]</default>
+            <summary>Resource order</summary>
+            <description>Stores the order of resources displayed by the extension.</description>
+        </key>
+        <key name="cpustatus" type="b">
+            <default>true</default>
+            <summary>Show CPU usage</summary>
+            <description>Displays the main CPU usage indicator in the panel.</description>
+        </key>
+        <key name="cpuwidth" type="i">
+            <default>0</default>
+            <range min="0" max="400"/>
+            <summary>CPU value width</summary>
+            <description>Reserved width in pixels for the CPU usage label. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="cpudecimals" type="i">
+            <default>0</default>
+            <range min="0" max="3"/>
+            <summary>CPU decimal places</summary>
+            <description>Controls the number of decimal places shown for CPU usage.</description>
+        </key>
+        <key name="cpurendermode" type="s">
+            <default>"precise"</default>
+            <summary>CPU rounding mode</summary>
+            <description>Chooses whether CPU usage is rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="cpurenderstep" type="i">
+            <default>1</default>
+            <summary>CPU rounding step</summary>
+            <description>Step size used when CPU usage is shown in step mode.</description>
+        </key>
+        <key name="cpucolors" type="as">
+            <default>["65 0.9647058844566345 0.8274509906768799 0.1764705926179886", "80 1 0.47058823704719543 0", "92 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <summary>CPU usage color thresholds</summary>
+            <description>Stores threshold and color rules applied to CPU usage values.</description>
+        </key>
+        <key name="cpufrequencystatus" type="b">
+            <default>false</default>
+            <summary>Show CPU frequency</summary>
+            <description>Displays the current CPU frequency in the panel.</description>
+        </key>
+        <key name="cpufrequencywidth" type="i">
+            <default>0</default>
+            <range min="0" max="400"/>
+            <summary>CPU frequency width</summary>
+            <description>Reserved width in pixels for the CPU frequency label. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="cpufrequencydecimals" type="i">
+            <default>1</default>
+            <range min="0" max="3"/>
+            <summary>CPU frequency decimal places</summary>
+            <description>Controls the number of decimal places shown for CPU frequency.</description>
+        </key>
+        <key name="cpufrequencyrendermode" type="s">
+            <default>"precise"</default>
+            <summary>CPU frequency rounding mode</summary>
+            <description>Chooses whether CPU frequency is rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="cpufrequencyrenderstep" type="i">
+            <default>1</default>
+            <summary>CPU frequency rounding step</summary>
+            <description>Step size used when CPU frequency is shown in step mode.</description>
+        </key>
+        <key name="cpufrequencycolors" type="as">
+            <default>[]</default>
+            <summary>CPU frequency color thresholds</summary>
+            <description>Stores threshold and color rules applied to CPU frequency values.</description>
+        </key>
+        <key name="cpufrequencyunitmeasure" type="s">
+            <default>"auto"</default>
+            <summary>CPU frequency unit</summary>
+            <description>Selects the preferred unit used for CPU frequency values.</description>
+        </key>
+        <key name="cpuloadaveragestatus" type="b">
+            <default>false</default>
+            <summary>Show load average</summary>
+            <description>Displays the system load average in the panel.</description>
+        </key>
+        <key name="cpuloadaveragewidth" type="i">
+            <default>0</default>
+            <range min="0" max="400"/>
+            <summary>Load average width</summary>
+            <description>Reserved width in pixels for the load average label. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="cpuloadaveragedecimals" type="i">
+            <default>2</default>
+            <range min="0" max="3"/>
+            <summary>Load average decimal places</summary>
+            <description>Controls the number of decimal places shown for load average.</description>
+        </key>
+        <key name="cpuloadaveragerendermode" type="s">
+            <default>"precise"</default>
+            <summary>Load average rounding mode</summary>
+            <description>Chooses whether load average is rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="cpuloadaveragerenderstep" type="i">
+            <default>1</default>
+            <summary>Load average rounding step</summary>
+            <description>Step size used when load average is shown in step mode.</description>
+        </key>
+        <key name="cpuloadaveragecolors" type="as">
+            <default>[]</default>
+            <summary>Load average color thresholds</summary>
+            <description>Stores threshold and color rules applied to load average values.</description>
+        </key>
+        <key name="ramstatus" type="b">
+            <default>true</default>
+            <summary>Show RAM usage</summary>
+            <description>Displays the RAM usage indicator in the panel.</description>
+        </key>
+        <key name="ramwidth" type="i">
+            <default>0</default>
+            <range min="0" max="400"/>
+            <summary>RAM value width</summary>
+            <description>Reserved width in pixels for the RAM label. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="ramdecimals" type="i">
+            <default>1</default>
+            <range min="0" max="3"/>
+            <summary>RAM decimal places</summary>
+            <description>Controls the number of decimal places shown for RAM values.</description>
+        </key>
+        <key name="ramrendermode" type="s">
+            <default>"precise"</default>
+            <summary>RAM rounding mode</summary>
+            <description>Chooses whether RAM values are rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="ramrenderstep" type="i">
+            <default>1</default>
+            <summary>RAM rounding step</summary>
+            <description>Step size used when RAM values are shown in step mode.</description>
+        </key>
+        <key name="ramcolors" type="as">
+            <default>["65 0.9647058844566345 0.8274509906768799 0.1764705926179886", "80 1 0.47058823704719543 0", "92 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <summary>RAM color thresholds</summary>
+            <description>Stores threshold and color rules applied to RAM values.</description>
+        </key>
+        <key name="ramunit" type="s">
+            <default>"perc"</default>
+            <summary>RAM display mode</summary>
+            <description>Chooses whether RAM is shown as a numeric value or percentage.</description>
+        </key>
+        <key name="ramunitmeasure" type="s">
+            <default>"auto"</default>
+            <summary>RAM unit</summary>
+            <description>Selects the preferred unit used for RAM values when numeric mode is enabled.</description>
+        </key>
+        <key name="rammonitor" type="s">
+            <default>"used"</default>
+            <summary>RAM metric</summary>
+            <description>Chooses whether the extension displays used or free RAM.</description>
+        </key>
+        <key name="ramalert" type="b">
+            <default>false</default>
+            <summary>Enable RAM alert</summary>
+            <description>Shows a notification when available RAM drops below the configured threshold.</description>
+        </key>
+        <key name="ramalertthreshold" type="i">
+            <default>10</default>
+            <range min="1" max="99"/>
+            <summary>RAM alert threshold</summary>
+            <description>Minimum available RAM percentage before a low-memory notification is shown.</description>
+        </key>
+        <key name="swapstatus" type="b">
+            <default>false</default>
+            <summary>Show swap usage</summary>
+            <description>Displays the swap usage indicator in the panel.</description>
+        </key>
+        <key name="swapwidth" type="i">
+            <default>0</default>
+            <range min="0" max="400"/>
+            <summary>Swap value width</summary>
+            <description>Reserved width in pixels for the swap label. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="swapdecimals" type="i">
+            <default>1</default>
+            <range min="0" max="3"/>
+            <summary>Swap decimal places</summary>
+            <description>Controls the number of decimal places shown for swap values.</description>
+        </key>
+        <key name="swaprendermode" type="s">
+            <default>"precise"</default>
+            <summary>Swap rounding mode</summary>
+            <description>Chooses whether swap values are rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="swaprenderstep" type="i">
+            <default>1</default>
+            <summary>Swap rounding step</summary>
+            <description>Step size used when swap values are shown in step mode.</description>
+        </key>
+        <key name="swapcolors" type="as">
+            <default>["65 0.9647058844566345 0.8274509906768799 0.1764705926179886", "80 1 0.47058823704719543 0", "92 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <summary>Swap color thresholds</summary>
+            <description>Stores threshold and color rules applied to swap values.</description>
+        </key>
+        <key name="swapunit" type="s">
+            <default>"numeric"</default>
+            <summary>Swap display mode</summary>
+            <description>Chooses whether swap is shown as a numeric value or percentage.</description>
+        </key>
+        <key name="swapunitmeasure" type="s">
+            <default>"auto"</default>
+            <summary>Swap unit</summary>
+            <description>Selects the preferred unit used for swap values when numeric mode is enabled.</description>
+        </key>
+        <key name="swapmonitor" type="s">
+            <default>"used"</default>
+            <summary>Swap metric</summary>
+            <description>Chooses whether the extension displays used or free swap.</description>
+        </key>
+        <key name="swapalert" type="b">
+            <default>false</default>
+            <summary>Enable swap alert</summary>
+            <description>Shows a notification when available swap drops below the configured threshold.</description>
+        </key>
+        <key name="swapalertthreshold" type="i">
+            <default>10</default>
+            <range min="1" max="99"/>
+            <summary>Swap alert threshold</summary>
+            <description>Minimum available swap percentage before a low-memory notification is shown.</description>
+        </key>
+        <key name="diskshowdevicename" type="b">
+            <default>false</default>
+            <summary>Show disk display names</summary>
+            <description>Displays the configured disk labels next to disk indicators in the panel.</description>
+        </key>
+        <key name="diskstatsstatus" type="b">
+            <default>true</default>
+            <summary>Show disk activity</summary>
+            <description>Displays disk throughput indicators in the panel.</description>
+        </key>
+        <key name="diskstatswidth" type="i">
+            <default>0</default>
+            <range min="0" max="500"/>
+            <summary>Disk activity width</summary>
+            <description>Reserved width in pixels for disk throughput values. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="diskstatsdecimals" type="i">
+            <default>1</default>
+            <range min="0" max="3"/>
+            <summary>Disk activity decimal places</summary>
+            <description>Controls the number of decimal places shown for disk throughput values.</description>
+        </key>
+        <key name="diskstatsrendermode" type="s">
+            <default>"precise"</default>
+            <summary>Disk activity rounding mode</summary>
+            <description>Chooses whether disk throughput values are rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="diskstatsrenderstep" type="i">
+            <default>1</default>
+            <summary>Disk activity rounding step</summary>
+            <description>Step size used when disk throughput values are shown in step mode.</description>
+        </key>
+        <key name="diskstatscolors" type="as">
+            <default>[]</default>
+            <summary>Disk activity color thresholds</summary>
+            <description>Stores threshold and color rules applied to disk throughput values.</description>
+        </key>
+        <key name="diskstatsmode" type="s">
+            <default>"multiple"</default>
+            <summary>Disk activity display mode</summary>
+            <description>Chooses whether disk throughput is shown in single or multiple-value mode.</description>
+        </key>
+        <key name="diskstatsunitmeasure" type="s">
+            <default>"auto"</default>
+            <summary>Disk activity unit</summary>
+            <description>Selects the preferred unit used for disk throughput values.</description>
+        </key>
+        <key name="diskspacestatus" type="b">
+            <default>true</default>
+            <summary>Show disk space</summary>
+            <description>Displays disk space indicators in the panel.</description>
+        </key>
+        <key name="diskspacewidth" type="i">
+            <default>0</default>
+            <range min="0" max="500"/>
+            <summary>Disk space width</summary>
+            <description>Reserved width in pixels for disk space values. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="diskspacedecimals" type="i">
+            <default>1</default>
+            <range min="0" max="3"/>
+            <summary>Disk space decimal places</summary>
+            <description>Controls the number of decimal places shown for disk space values.</description>
+        </key>
+        <key name="diskspacerendermode" type="s">
+            <default>"precise"</default>
+            <summary>Disk space rounding mode</summary>
+            <description>Chooses whether disk space values are rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="diskspacerenderstep" type="i">
+            <default>1</default>
+            <summary>Disk space rounding step</summary>
+            <description>Step size used when disk space values are shown in step mode.</description>
+        </key>
+        <key name="diskspacecolors" type="as">
+            <default>["0 0.8784313797950745 0.10588235408067703 0.1411764770746231", "15 1 0.47058823704719543 0", "30 0.9647058844566345 0.8274509906768799 0.1764705926179886", "50 0.18039216101169586 0.7607843279838562 0.4941176474094391"]</default>
+            <summary>Disk space color thresholds</summary>
+            <description>Stores threshold and color rules applied to disk space values.</description>
+        </key>
+        <key name="diskspaceunit" type="s">
+            <default>"perc"</default>
+            <summary>Disk space display mode</summary>
+            <description>Chooses whether disk space is shown as a numeric value or as a percentage.</description>
+        </key>
+        <key name="diskspaceunitmeasure" type="s">
+            <default>"auto"</default>
+            <summary>Disk space unit</summary>
+            <description>Selects the preferred unit used for disk space values when numeric mode is enabled.</description>
+        </key>
+        <key name="diskspacemonitor" type="s">
+            <default>"free"</default>
+            <summary>Disk space metric</summary>
+            <description>Chooses whether the extension displays used or free disk space.</description>
+        </key>
+        <key name="diskdevicesdisplayall" type="b">
+            <default>false</default>
+            <summary>Show all disk devices in preferences</summary>
+            <description>Includes unmounted block devices in the disk configuration list shown in preferences.</description>
+        </key>
+        <key name="diskdeviceslist" type="as">
+            <default>[]</default>
+            <summary>Configured disk devices</summary>
+            <description>Stores the disk devices enabled for throughput or space monitoring.</description>
+        </key>
+        <key name="netautohidestatus" type="b">
+            <default>true</default>
+            <summary>Auto-hide inactive network entries</summary>
+            <description>Hides Ethernet and Wi-Fi indicators when no active matching NetworkManager connection exists.</description>
+        </key>
+        <key name="netunit" type="s">
+            <default>"bytes"</default>
+            <summary>Network base unit</summary>
+            <description>Displays network traffic in bytes or bits per second.</description>
+        </key>
+        <key name="netunitmeasure" type="s">
+            <default>"auto"</default>
+            <summary>Network unit scale</summary>
+            <description>Selects the preferred scale used for network throughput values.</description>
+        </key>
+        <key name="netethstatus" type="b">
+            <default>true</default>
+            <summary>Show Ethernet traffic</summary>
+            <description>Displays Ethernet download and upload throughput in the panel.</description>
+        </key>
+        <key name="netethwidth" type="i">
+            <default>0</default>
+            <range min="0" max="500"/>
+            <summary>Ethernet width</summary>
+            <description>Reserved width in pixels for Ethernet traffic values. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="netethdecimals" type="i">
+            <default>1</default>
+            <range min="0" max="3"/>
+            <summary>Ethernet decimal places</summary>
+            <description>Controls the number of decimal places shown for Ethernet throughput.</description>
+        </key>
+        <key name="netethrendermode" type="s">
+            <default>"precise"</default>
+            <summary>Ethernet rounding mode</summary>
+            <description>Chooses whether Ethernet throughput is rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="netethrenderstep" type="i">
+            <default>1</default>
+            <summary>Ethernet rounding step</summary>
+            <description>Step size used when Ethernet throughput is shown in step mode.</description>
+        </key>
+        <key name="netethcolors" type="as">
+            <default>[]</default>
+            <summary>Ethernet color thresholds</summary>
+            <description>Stores threshold and color rules applied to Ethernet throughput values.</description>
+        </key>
+        <key name="netwlanstatus" type="b">
+            <default>true</default>
+            <summary>Show Wi-Fi traffic</summary>
+            <description>Displays Wi-Fi download and upload throughput in the panel.</description>
+        </key>
+        <key name="netwlanwidth" type="i">
+            <default>0</default>
+            <range min="0" max="500"/>
+            <summary>Wi-Fi width</summary>
+            <description>Reserved width in pixels for Wi-Fi traffic values. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="netwlandecimals" type="i">
+            <default>1</default>
+            <range min="0" max="3"/>
+            <summary>Wi-Fi decimal places</summary>
+            <description>Controls the number of decimal places shown for Wi-Fi throughput.</description>
+        </key>
+        <key name="netwlanrendermode" type="s">
+            <default>"precise"</default>
+            <summary>Wi-Fi rounding mode</summary>
+            <description>Chooses whether Wi-Fi throughput is rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="netwlanrenderstep" type="i">
+            <default>1</default>
+            <summary>Wi-Fi rounding step</summary>
+            <description>Step size used when Wi-Fi throughput is shown in step mode.</description>
+        </key>
+        <key name="netwlancolors" type="as">
+            <default>[]</default>
+            <summary>Wi-Fi color thresholds</summary>
+            <description>Stores threshold and color rules applied to Wi-Fi throughput values.</description>
+        </key>
+        <key name="thermaltemperatureunit" type="s">
+            <default>"c"</default>
+            <summary>Temperature unit</summary>
+            <description>Displays thermal readings in Celsius or Fahrenheit.</description>
+        </key>
+        <key name="thermalcputemperaturestatus" type="b">
+            <default>false</default>
+            <summary>Show CPU temperature</summary>
+            <description>Displays averaged CPU thermal readings in the panel.</description>
+        </key>
+        <key name="thermalcputemperaturewidth" type="i">
+            <default>0</default>
+            <range min="0" max="400"/>
+            <summary>CPU temperature width</summary>
+            <description>Reserved width in pixels for the CPU temperature label. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="thermalcpudecimals" type="i">
+            <default>1</default>
+            <range min="0" max="3"/>
+            <summary>CPU temperature decimal places</summary>
+            <description>Controls the number of decimal places shown for CPU temperature.</description>
+        </key>
+        <key name="thermalcpurendermode" type="s">
+            <default>"precise"</default>
+            <summary>CPU temperature rounding mode</summary>
+            <description>Chooses whether CPU temperature is rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="thermalcpurenderstep" type="i">
+            <default>1</default>
+            <summary>CPU temperature rounding step</summary>
+            <description>Step size used when CPU temperature is shown in step mode.</description>
+        </key>
+        <key name="thermalcpucolors" type="as">
+            <default>[]</default>
+            <summary>CPU temperature color thresholds</summary>
+            <description>Stores threshold and color rules applied to CPU temperature values.</description>
+        </key>
+        <key name="thermalcputemperaturedeviceslist" type="as">
+            <default>[]</default>
+            <summary>Configured CPU temperature sensors</summary>
+            <description>Stores the CPU temperature sensors detected and enabled in preferences.</description>
+        </key>
+        <key name="thermalgputemperaturestatus" type="b">
+            <default>false</default>
+            <summary>Show GPU temperature</summary>
+            <description>Displays GPU thermal readings for enabled devices in the panel.</description>
+        </key>
+        <key name="thermalgputemperaturewidth" type="i">
+            <default>0</default>
+            <range min="0" max="400"/>
+            <summary>GPU temperature width</summary>
+            <description>Reserved width in pixels for GPU temperature labels. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="thermalgpudecimals" type="i">
+            <default>1</default>
+            <range min="0" max="3"/>
+            <summary>GPU temperature decimal places</summary>
+            <description>Controls the number of decimal places shown for GPU temperature.</description>
+        </key>
+        <key name="thermalgpurendermode" type="s">
+            <default>"precise"</default>
+            <summary>GPU temperature rounding mode</summary>
+            <description>Chooses whether GPU temperature is rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="thermalgpurenderstep" type="i">
+            <default>1</default>
+            <summary>GPU temperature rounding step</summary>
+            <description>Step size used when GPU temperature is shown in step mode.</description>
+        </key>
+        <key name="thermalgpucolors" type="as">
+            <default>[]</default>
+            <summary>GPU temperature color thresholds</summary>
+            <description>Stores threshold and color rules applied to GPU temperature values.</description>
+        </key>
+        <key name="thermalgputemperaturedeviceslist" type="as">
+            <default>[]</default>
+            <summary>Configured GPU temperature sensors</summary>
+            <description>Stores the GPU devices enabled for temperature monitoring.</description>
+        </key>
+        <key name="gpustatus" type="b">
+            <default>false</default>
+            <summary>Show GPU usage</summary>
+            <description>Displays GPU usage and, when enabled, GPU memory values in the panel.</description>
+        </key>
+        <key name="gpuwidth" type="i">
+            <default>0</default>
+            <range min="0" max="500"/>
+            <summary>GPU usage width</summary>
+            <description>Reserved width in pixels for GPU usage and memory values. A value of 0 adjusts the width to the content.</description>
+        </key>
+        <key name="gpudecimals" type="i">
+            <default>0</default>
+            <range min="0" max="3"/>
+            <summary>GPU usage decimal places</summary>
+            <description>Controls the number of decimal places shown for GPU usage.</description>
+        </key>
+        <key name="gpurendermode" type="s">
+            <default>"precise"</default>
+            <summary>GPU usage rounding mode</summary>
+            <description>Chooses whether GPU usage is rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="gpurenderstep" type="i">
+            <default>1</default>
+            <summary>GPU usage rounding step</summary>
+            <description>Step size used when GPU usage is shown in step mode.</description>
+        </key>
+        <key name="gpucolors" type="as">
+            <default>["65 0.9647058844566345 0.8274509906768799 0.1764705926179886", "80 1 0.47058823704719543 0", "92 0.8784313797950745 0.10588235408067703 0.1411764770746231"]</default>
+            <summary>GPU usage color thresholds</summary>
+            <description>Stores threshold and color rules applied to GPU usage values.</description>
+        </key>
+        <key name="gpumemorycolors" type="as">
+            <default>[]</default>
+            <summary>GPU memory color thresholds</summary>
+            <description>Stores threshold and color rules applied to GPU memory values.</description>
+        </key>
+        <key name="gpumemorydecimals" type="i">
+            <default>1</default>
+            <range min="0" max="3"/>
+            <summary>GPU memory decimal places</summary>
+            <description>Controls the number of decimal places shown for GPU memory values.</description>
+        </key>
+        <key name="gpumemoryrendermode" type="s">
+            <default>"precise"</default>
+            <summary>GPU memory rounding mode</summary>
+            <description>Chooses whether GPU memory values are rounded to the selected decimal places or rounded down to a fixed step.</description>
+        </key>
+        <key name="gpumemoryrenderstep" type="i">
+            <default>1</default>
+            <summary>GPU memory rounding step</summary>
+            <description>Step size used when GPU memory values are shown in step mode.</description>
+        </key>
+        <key name="gpumemoryunit" type="s">
+            <default>"numeric"</default>
+            <summary>GPU memory display mode</summary>
+            <description>Chooses whether GPU memory is shown as a numeric value or percentage.</description>
+        </key>
+        <key name="gpumemoryunitmeasure" type="s">
+            <default>"auto"</default>
+            <summary>GPU memory unit</summary>
+            <description>Selects the preferred unit used for GPU memory values when numeric mode is enabled.</description>
+        </key>
+        <key name="gpumemorymonitor" type="s">
+            <default>"used"</default>
+            <summary>GPU memory metric</summary>
+            <description>Chooses whether the extension displays used or free GPU memory.</description>
+        </key>
+        <key name="gpudisplaydevicename" type="b">
+            <default>true</default>
+            <summary>Show GPU display name</summary>
+            <description>Uses the custom GPU display name configured in preferences instead of hiding the label.</description>
+        </key>
+        <key name="gpudeviceslist" type="as">
+            <default>[]</default>
+            <summary>Configured GPU devices</summary>
+            <description>Stores the GPU devices enabled for usage and memory monitoring.</description>
+        </key>
+    </schema>
+</schemalist>
