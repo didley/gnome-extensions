@@ -1,0 +1,12 @@
+# Resource Monitor (Resource_Monitor@Ory0n)
+- EGO: https://extensions.gnome.org/extension/1634/resource-monitor/ (pk 1634) — EGO latest is v28, shells ≤50 only
+- Upstream: https://github.com/Ory0n/Resource_Monitor — active; `master` = "Release 30" (d706b8f, 2026-11-12) lists shells 45–51, not yet published to EGO
+- Pinned base: d706b8f (Release 30), vendored unmodified in `patched/Resource_Monitor`
+- Status: `upstream-fixed` pending EGO publication (running upstream master as a stopgap; no local patches)
+- Target shells: 50, 51 (running 51.1 locally)
+- Applied fixes: none. Upstream already merged 51 support (michaljach PR #138), the GNOME 50 click fix (NathanBaulch #128), and the 50 SIGSEGV fix (issue #135) in 30. The broken install was EGO v28.
+- Alternatives (unvetted): rezmon@azz.lol (EGO 6952, shells ≤50), system-monitor@gnome-shell-extensions (6807, 51).
+- Open upstream: PR #147 (PSI pressure indicator), #146 (Spanish translation) — not needed.
+- Tested: built zip and installed over the v28 copy; unit tests pass. **Runtime on 51.1 NOT yet verified** — Wayland needs one re-login (smoke.sh could not hot-reload; no dev loader loaded). After login, check `journalctl /usr/bin/gnome-shell -b | grep Resource_Monitor`.
+- Drop fork when: EGO publishes v30+ with shell 51 → uninstall local, install from EGO.
+- Last checked: 2026-11-30
